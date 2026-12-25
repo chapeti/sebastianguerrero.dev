@@ -1,0 +1,26 @@
+/* Self-hosted copies of the Google Fonts the page used to load remotely.
+   Lato is served as two static files (regular, bold); Raleway is a variable
+   font whose single file covers every weight. */
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/lato-regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/lato-bold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Raleway';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/raleway-variable.woff2') format('woff2');
+}
