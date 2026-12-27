@@ -76,6 +76,7 @@ There is no test project, linter, or formatter, so `dotnet build` is the only au
 - **Hero video**: `<video id="bgvid">` in `Index.cshtml` plays `videos/code_whiteblack_07.mp4`. Only one of the three videos in `wwwroot/videos` is used by the page.
 - **Third-party embeds**: Google Analytics (property `UA-66913565-1`) and the Calendly badge widget are hardcoded in `_Layout.cshtml`.
 - **Content Security Policy**: defined in `SecurityHeaders.cs` and sent with every response. When you add a script, stylesheet, font, or other resource from a new host, allow that host in the matching directive or the browser silently blocks it. `script-src` carries `'unsafe-inline'` because Google Analytics injects inline code at runtime. Scripts and styles load with `async`, so test changes in the browser console, where CSP violations are reported.
+- **CSP origins that are easy to miss**: Calendly loads its files from `assets.calendly.com` but embeds the scheduling page from `https://calendly.com`, so `frame-src` needs both. Cloudflare injects its traffic beacon from `https://static.cloudflareinsights.com` when the site is served through Cloudflare, so it belongs in `script-src`. A CSP problem inside a popup only shows when the popup is opened, so open each popup after changing the policy.
 
 ## Editing content
 

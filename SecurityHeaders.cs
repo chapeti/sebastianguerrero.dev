@@ -10,14 +10,16 @@ public static class SecurityHeaders
         "default-src 'self'; "
         // 'unsafe-inline' is required because Google Analytics injects inline scripts
         // at runtime; any hash listed next to it would be ignored by browsers.
-        + "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com; "
+        + "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com "
+        + "https://assets.calendly.com https://static.cloudflareinsights.com; "
         + "style-src 'self' 'unsafe-inline' https://assets.calendly.com; "
         + "img-src 'self' data: https:; "
         + "media-src 'self'; "
         + "font-src 'self'; "
         + "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com "
         + "https://www.googletagmanager.com https://assets.calendly.com; "
-        + "frame-src https://assets.calendly.com; "
+        // Calendly loads its assets from assets.calendly.com but embeds the scheduling page from calendly.com.
+        + "frame-src https://assets.calendly.com https://calendly.com; "
         + "frame-ancestors 'none'; "
         + "base-uri 'self'; "
         + "form-action 'self'; "
